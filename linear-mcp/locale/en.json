@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Linear",
-    "description": "Use Linear issues, projects, and comments in conversations. Connect your Linear account from this plugin's page in Plugins; authorization completes in a browser on the computer running DSH. Linear's tools load on demand as mcp__linear__* and can read or change workspace data with your permissions. One connection covers one Linear workspace for this Host."
+    "description": "Unofficial community plugin; not affiliated with Linear or DeepSeek. Use Linear issues, projects, and comments in conversations. Connect your Linear account from this plugin's page in Plugins; authorization completes in a browser on the computer running DSH. Linear's tools load on demand as mcp__linear__* and can read or change workspace data with your permissions. One connection covers one Linear workspace for this Host."
   }
 }
