@@ -70,7 +70,7 @@ To override a default, add an override for the `linear-mcp` row to the profile's
 
 ```yaml
 - id: linear-mcp
-  name: "@sanjayr-12/linear-mcp"
+  name: "@mclovin/linear-mcp"
   config:
     url: https://mcp.linear.app/mcp/readonly
     toolLoading: eager
@@ -100,7 +100,7 @@ defaults.
 ## Bundle
 
 This is a DSH bundle in the `dsh-plugins` repository. Its row is `linear-mcp` in
-`cordis.patch.yml`; its package name is `@sanjayr-12/linear-mcp`. It is installed
+`cordis.patch.yml`; its package name is `@mclovin/linear-mcp`. It is installed
 at the profile level, so once enabled it applies to every project and
 conversation in that profile; nothing is added to an individual project.
 

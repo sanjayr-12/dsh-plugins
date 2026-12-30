@@ -3,7 +3,7 @@ export const inject = ['mcpManager', 'systemPrompt']
 
 const SERVER_NAME = 'linear'
 const CREDENTIAL_KEY = 'mcp-client/linear'
-const PACKAGE_NAME = '@sanjayr-12/linear-mcp'
+const PACKAGE_NAME = '@mclovin/linear-mcp'
 const DEFAULT_URL = 'https://mcp.linear.app/mcp'
 const DEFAULT_TOOL_LOADING = 'on-demand'
 const GUIDANCE = 'Tools named `mcp__linear__*` come from the Linear plugin. In user-facing replies, call it the Linear plugin, not MCP.'

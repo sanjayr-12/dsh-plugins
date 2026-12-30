@@ -6,7 +6,7 @@ A collection of community plugins for [DeepSeek Harness](https://github.com/deep
 
 | Plugin | Package | Description |
 | --- | --- | --- |
-| [Linear MCP](linear-mcp/README.md) | `@sanjayr-12/linear-mcp` | Connects DSH to Linear's hosted MCP server. |
+| [Linear MCP](linear-mcp/README.md) | `@mclovin/linear-mcp` | Connects DSH to Linear's hosted MCP server. |
 
 ## Install
 

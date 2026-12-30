@@ -1,5 +1,5 @@
 {
-  "name": "@sanjayr-12/linear-mcp",
+  "name": "@mclovin/linear-mcp",
   "description": "Linear MCP connector for DeepSeek Harness using Linear's hosted server and DSH-managed OAuth.",
   "version": "1.0.0",
   "private": true,
