@@ -1,7 +1,7 @@
 {
   "name": "@oppiz/linear-mcp",
   "description": "Linear MCP connector for DeepSeek Harness using Linear's hosted server and DSH-managed OAuth.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "repository": {
     "type": "git",
