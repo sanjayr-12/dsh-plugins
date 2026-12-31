@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Chat notifier",
+    "description": "Plays a sound and shows a notification when an agent finishes a chat. Choose a default sound, upload your own, and test the alert on this plugin's page in Plugins. Settings are stored in this browser."
+  }
+}
