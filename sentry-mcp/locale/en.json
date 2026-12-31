@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sentry",
+    "description": "Unofficial community plugin; not affiliated with Sentry or DeepSeek. Use Sentry issues, errors, traces, and projects in conversations. Connect your Sentry account from this plugin's page in Plugins; authorization completes in a browser on the computer running DSH. Sentry's tools load on demand as mcp__sentry__*, and Sentry's consent screen controls which access groups the connection enables. The endpoint URL can scope the connection to one organization or project."
+  }
+}

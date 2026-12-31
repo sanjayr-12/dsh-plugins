@@ -7,6 +7,7 @@ A collection of community plugins for [DeepSeek Harness](https://github.com/deep
 | Plugin | Package | Description |
 | --- | --- | --- |
 | [Linear MCP](linear-mcp/README.md) | `@oppiz/linear-mcp` | Connects DSH to Linear's hosted MCP server. |
+| [Sentry MCP](sentry-mcp/README.md) | `@oppiz/sentry-mcp` | Connects DSH to Sentry's hosted MCP server. |
 | [Chat notifier](chat-notifier/README.md) | `@oppiz/chat-notifier` | Plays a sound and shows a notification when a chat finishes. |
 
 ## Install

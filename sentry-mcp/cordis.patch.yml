@@ -1,0 +1,3 @@
+- insert:
+    - id: sentry-mcp
+      name: '@oppiz/sentry-mcp'
