@@ -11,31 +11,22 @@ token refresh, and sign-out are owned by DSH's shared MCP manager.
 
 ## Install
 
-This repository is a monorepo. Install the `linear-mcp` directory as a bundle;
-the repository root is not a bundle.
+This package is published to npm as `@oppiz/linear-mcp`.
 
-In DSH, open **Plugins → Add plugin** and enter the Git spec for this plugin,
-pinned to a full commit:
+In DSH, open **Plugins → Add plugin** and enter:
 
 ```text
-github:sanjayr-12/dsh-plugins#<40-character-commit>&path:linear-mcp
+@oppiz/linear-mcp
 ```
 
 Or run the CLI for a non-Desktop profile:
 
 ```sh
-dsh plugin --profile <profile> add 'github:sanjayr-12/dsh-plugins#<40-character-commit>&path:linear-mcp'
-```
-
-For a local clone, open **Plugins → Add plugin** and enter the absolute path to
-the `linear-mcp` directory, or run:
-
-```sh
-dsh plugin --profile <profile> add file:/absolute/path/to/dsh-plugins/linear-mcp
+dsh plugin --profile <profile> add @oppiz/linear-mcp
 ```
 
 The Desktop `desktop` profile uses the Plugins page. If you use the CLI for it,
-quit Desktop first. The plugin is not published to npm.
+quit Desktop first.
 
 ## Use
 
@@ -70,7 +61,7 @@ To override a default, add an override for the `linear-mcp` row to the profile's
 
 ```yaml
 - id: linear-mcp
-  name: "@mclovin/linear-mcp"
+  name: "@oppiz/linear-mcp"
   config:
     url: https://mcp.linear.app/mcp/readonly
     toolLoading: eager
@@ -100,10 +91,31 @@ defaults.
 ## Bundle
 
 This is a DSH bundle in the `dsh-plugins` repository. Its row is `linear-mcp` in
-`cordis.patch.yml`; its package name is `@mclovin/linear-mcp`. It is installed
+`cordis.patch.yml`; its package name is `@oppiz/linear-mcp`. It is installed
 at the profile level, so once enabled it applies to every project and
 conversation in that profile; nothing is added to an individual project.
 
+## Development
+
+The plugin source is in `src/index.ts`. `dist/index.js` is generated and ignored
+by Git; it is built before the package is published. Run:
+
+```sh
+pnpm install
+pnpm run typecheck
+pnpm run build
+```
+
+To load a local build in DSH, use **Plugins → Add plugin** with the absolute
+path to this directory, or run:
+
+```sh
+dsh plugin --profile <profile> add file:/absolute/path/to/dsh-plugins/linear-mcp
+```
+
+Do not edit `dist/index.js` by hand; rebuild it. The npm package includes the
+built output.
+
 ## License
 
-MIT
+[MIT](LICENSE)

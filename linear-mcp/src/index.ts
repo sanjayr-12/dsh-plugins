@@ -1,15 +1,20 @@
+import type { Context } from '@deepseek-ai/cordis'
+import type { McpAccountCopy } from '@deepseek-ai/dsh-mcp-account'
+import type {} from '@deepseek-ai/dsh-mcp-manager'
+import type {} from '@deepseek-ai/dsh-system-prompt'
+
 export const name = 'linear-mcp'
 export const inject = ['mcpManager', 'systemPrompt']
 
 const SERVER_NAME = 'linear'
 const CREDENTIAL_KEY = 'mcp-client/linear'
-const PACKAGE_NAME = '@mclovin/linear-mcp'
+const PACKAGE_NAME = '@oppiz/linear-mcp'
 const DEFAULT_URL = 'https://mcp.linear.app/mcp'
 const DEFAULT_TOOL_LOADING = 'on-demand'
 const GUIDANCE = 'Tools named `mcp__linear__*` come from the Linear plugin. In user-facing replies, call it the Linear plugin, not MCP.'
   + ' If Linear tools are unavailable in this conversation, Linear may not be connected yet; ask the user to connect it on the Linear plugin page in Plugins.'
 
-const COPY = {
+const COPY: McpAccountCopy = {
   title: { en: 'Linear account' },
   connect: { en: 'Connect Linear' },
   activation: {
@@ -35,7 +40,12 @@ const COPY = {
   },
 }
 
-export function apply(ctx, config = {}) {
+interface LinearConfig {
+  url?: string
+  toolLoading?: 'on-demand' | 'eager'
+}
+
+export function apply(ctx: Context, config: LinearConfig = {}): void {
   const url = typeof config.url === 'string' ? config.url : DEFAULT_URL
   const toolLoading = config.toolLoading === 'eager' ? 'eager' : DEFAULT_TOOL_LOADING
   ctx.mcpManager.register(SERVER_NAME, {
