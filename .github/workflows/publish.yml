@@ -1,0 +1,66 @@
+name: publish
+
+on:
+  push:
+    tags:
+      - '*-v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.28.0
+          run_install: false
+
+      - name: Resolve release
+        id: release
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          plugin="${tag%-v*}"
+          version="${tag##*-v}"
+          if [[ ! "$plugin" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+            echo "invalid release tag: $tag" >&2
+            exit 1
+          fi
+          if [[ ! -d "$plugin" ]]; then
+            echo "plugin directory not found: $plugin" >&2
+            exit 1
+          fi
+          actual="$(node -p "require('./${plugin}/package.json').version")"
+          if [[ "$actual" != "$version" ]]; then
+            echo "tag $tag does not match ${plugin}/package.json version $actual" >&2
+            exit 1
+          fi
+          echo "dir=$plugin" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        working-directory: ${{ steps.release.outputs.dir }}
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        working-directory: ${{ steps.release.outputs.dir }}
+        run: pnpm run typecheck
+
+      - name: Build
+        working-directory: ${{ steps.release.outputs.dir }}
+        run: pnpm run build
+
+      - name: Publish to npm
+        working-directory: ${{ steps.release.outputs.dir }}
+        run: npm publish --access public
