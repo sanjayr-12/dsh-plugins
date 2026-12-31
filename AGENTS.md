@@ -29,6 +29,10 @@ languages must run out of process, such as an MCP server or CLI.
 - TypeScript is the source of truth. Build to `dist/` with the plugin's
   `pnpm run build`; `package.json` `main` and exports point to `dist/`. Do not
   commit `dist/` and never hand-edit it. The npm publish path rebuilds it.
+- Web UI bundles declare `dsh.client` in `package.json`, export `./client`,
+  and compile their browser entry to a plain loader script in `dist/`. Browser
+  entries need an import-free script and minimal local service interfaces;
+  they register UI through `ctx.slots` and route text through `ctx.locale`.
 - Package names use the owner scope `@oppiz/<plugin>` unless another scope
   is explicitly chosen. Row names in `cordis.patch.yml` must match the package
   name; keep row ids unique and stable.
@@ -53,9 +57,10 @@ languages must run out of process, such as an MCP server or CLI.
   the source entry: `name`, optional `inject`, optional `Config`, and
   `apply(ctx, config)`. Register resources with `ctx.effect` or `ctx.on` so
   they unload cleanly.
-- Type DSH APIs through `@deepseek-ai/cordis` and the relevant
+- Host entries type DSH APIs through `@deepseek-ai/cordis` and the relevant
   `@deepseek-ai/dsh-*` packages using `import type`; emitted code must not
-  import type-only packages.
+  import type-only packages. Browser entries that must stay import-free declare
+  the minimal client service interfaces they use locally.
 - Use only services declared in `inject` or obtained through `ctx.inject`; do
   not assume optional services exist.
 - Never hardcode credentials, tokens, or personal data. Use DSH services for

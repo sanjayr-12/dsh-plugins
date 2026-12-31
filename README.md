@@ -7,6 +7,7 @@ A collection of community plugins for [DeepSeek Harness](https://github.com/deep
 | Plugin | Package | Description |
 | --- | --- | --- |
 | [Linear MCP](linear-mcp/README.md) | `@oppiz/linear-mcp` | Connects DSH to Linear's hosted MCP server. |
+| [Chat notifier](chat-notifier/README.md) | `@oppiz/chat-notifier` | Plays a sound and shows a notification when a chat finishes. |
 
 ## Install
 
@@ -29,7 +30,7 @@ Replace `<profile>` with your DSH profile name. The Desktop `desktop` profile us
 ## Requirements
 
 - A Web or Desktop DSH profile that provides the services each plugin declares.
-- A DSH version within each plugin's `engines.dsh` range. The Linear plugin is tested with DSH `0.4.0-rc.2`.
+- A DSH version within each plugin's `engines.dsh` range. The current plugins target DSH `0.4.0-rc.2`.
 - `pnpm` for local development and package operations.
 
 ## Development
